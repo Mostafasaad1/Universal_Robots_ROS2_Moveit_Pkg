@@ -61,6 +61,34 @@ void addCollisionObjects(moveit::planning_interface::PlanningSceneInterface& pla
   planning_scene_interface.applyCollisionObjects(collision_objects);
 }
 
+void addObstacle(moveit::planning_interface::PlanningSceneInterface& planning_scene_interface, const std::string& planning_frame)
+{
+  std::vector<moveit_msgs::msg::CollisionObject> collision_objects;
+
+  moveit_msgs::msg::CollisionObject obstacle;
+  obstacle.header.frame_id = planning_frame;
+  obstacle.id = "obstacle_cylinder";
+
+  shape_msgs::msg::SolidPrimitive cylinder_primitive;
+  cylinder_primitive.type = cylinder_primitive.CYLINDER;
+  cylinder_primitive.dimensions.resize(2);
+  cylinder_primitive.dimensions[cylinder_primitive.CYLINDER_HEIGHT] = 0.2;
+  cylinder_primitive.dimensions[cylinder_primitive.CYLINDER_RADIUS] = 0.04;
+
+  geometry_msgs::msg::Pose cylinder_pose;
+  cylinder_pose.orientation.w = 1.0;
+  cylinder_pose.position.x = 0.5;
+  cylinder_pose.position.y = 0.0;
+  cylinder_pose.position.z = 0.1; // resting on the table (center at z=0.1)
+
+  obstacle.primitives.push_back(cylinder_primitive);
+  obstacle.primitive_poses.push_back(cylinder_pose);
+  obstacle.operation = obstacle.ADD;
+  collision_objects.push_back(obstacle);
+
+  planning_scene_interface.applyCollisionObjects(collision_objects);
+}
+
 bool planAndExecute(moveit::planning_interface::MoveGroupInterface& move_group, const geometry_msgs::msg::Pose& target_pose, rclcpp::Logger logger)
 {
   move_group.setPoseTarget(target_pose);
@@ -153,6 +181,11 @@ int main(int argc, char** argv)
   }
 
   RCLCPP_INFO(node->get_logger(), "Pick Sequence completed successfully.");
+
+  // --- INJECT OBSTACLE ---
+  RCLCPP_INFO(node->get_logger(), "Dynamically injecting obstacle cylinder in the path...");
+  addObstacle(planning_scene_interface, planning_frame);
+  std::this_thread::sleep_for(std::chrono::seconds(1));
 
   // --- PLACE SEQUENCE ---
   RCLCPP_INFO(node->get_logger(), "Starting Place Sequence...");
