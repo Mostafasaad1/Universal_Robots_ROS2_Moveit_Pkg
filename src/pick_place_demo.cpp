@@ -136,6 +136,17 @@ int main(int argc, char** argv)
   std::this_thread::sleep_for(std::chrono::seconds(2));
 
   std::string planning_frame = move_group.getPlanningFrame();
+  std::string end_effector = move_group.getEndEffectorLink();
+  RCLCPP_INFO(node->get_logger(), "Planning Group: %s", move_group.getName().c_str());
+  RCLCPP_INFO(node->get_logger(), "Planning Frame: %s", planning_frame.c_str());
+  RCLCPP_INFO(node->get_logger(), "End Effector Link: %s", end_effector.c_str());
+  
+  std::vector<std::string> joint_names = move_group.getJoints();
+  RCLCPP_INFO(node->get_logger(), "Active Joints:");
+  for (const auto& joint : joint_names) {
+    RCLCPP_INFO(node->get_logger(), "  - %s", joint.c_str());
+  }
+
   RCLCPP_INFO(node->get_logger(), "Adding target box and table to planning scene...");
   addCollisionObjects(planning_scene_interface, planning_frame);
   
