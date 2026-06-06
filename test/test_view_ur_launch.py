@@ -45,7 +45,7 @@ def generate_test_description():
         PythonLaunchDescriptionSource(
             os.path.join(get_package_share_directory("ur_description"), "launch/view_ur.launch.py")
         ),
-        launch_arguments={"ur_type": "ur3"}.items(),
+        launch_arguments={"ur_type": "ur5"}.items(),
     )
 
     return LaunchDescription([launch_include, ReadyToTest()])
