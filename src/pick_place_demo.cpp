@@ -93,14 +93,22 @@ bool planAndExecute(moveit::planning_interface::MoveGroupInterface& move_group, 
 {
   move_group.setPoseTarget(target_pose);
   moveit::planning_interface::MoveGroupInterface::Plan my_plan;
-  bool success = (move_group.plan(my_plan) == moveit::core::MoveItErrorCode::SUCCESS);
-  if (success) {
-    RCLCPP_INFO(logger, "Planning succeeded. Executing...");
-    move_group.execute(my_plan);
-    return true;
+  
+  auto plan_result = move_group.plan(my_plan);
+  if (plan_result != moveit::core::MoveItErrorCode::SUCCESS) {
+    RCLCPP_ERROR(logger, "Planning failed! Error code value: %d", plan_result.val);
+    return false;
   }
-  RCLCPP_ERROR(logger, "Planning failed!");
-  return false;
+  
+  RCLCPP_INFO(logger, "Planning succeeded. Executing trajectory...");
+  auto exec_result = move_group.execute(my_plan);
+  if (exec_result != moveit::core::MoveItErrorCode::SUCCESS) {
+    RCLCPP_ERROR(logger, "Trajectory execution failed! Error code value: %d", exec_result.val);
+    return false;
+  }
+
+  RCLCPP_INFO(logger, "Trajectory execution completed successfully.");
+  return true;
 }
 
 int main(int argc, char** argv)
