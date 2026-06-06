@@ -13,6 +13,13 @@ def load_file(file_path):
     except EnvironmentError:
         return None
 
+def degrees_constructor(loader, node):
+    import math
+    value = float(loader.construct_scalar(node))
+    return value * math.pi / 180.0
+
+yaml.SafeLoader.add_constructor('!degrees', degrees_constructor)
+
 def load_yaml(file_path):
     try:
         with open(file_path, "r") as file:
@@ -29,7 +36,7 @@ def launch_setup(context, *args, **kwargs):
     import subprocess
     xacro_path = os.path.join(pkg_share, "urdf", "ur_mocked.urdf.xacro")
     robot_description_content = subprocess.check_output([
-        "xacro", xacro_path, f"ur_type:={ur_type}"
+        "xacro", xacro_path, f"ur_type:={ur_type}", "name:=ur"
     ]).decode("utf-8")
     
     robot_description = {"robot_description": robot_description_content}
@@ -92,7 +99,7 @@ def launch_setup(context, *args, **kwargs):
             robot_description,
             robot_description_semantic,
             {"robot_description_kinematics": kinematics_yaml},
-            joint_limits_yaml,
+            {"robot_description_planning": joint_limits_yaml},
             ompl_yaml,
             moveit_controllers,
             {"publish_planning_scene": True},
@@ -102,20 +109,24 @@ def launch_setup(context, *args, **kwargs):
         ],
     )
     
+    launch_rviz = context.perform_substitution(LaunchConfiguration("launch_rviz")).lower() == "true"
+    
     # Node: RViz
-    rviz_config_path = os.path.join(pkg_share, "rviz", "view_robot.rviz")
-    rviz_node = Node(
-        package="rviz2",
-        executable="rviz2",
-        name="rviz2",
-        output="screen",
-        arguments=["-d", rviz_config_path],
-        parameters=[
-            robot_description,
-            robot_description_semantic,
-            {"robot_description_kinematics": kinematics_yaml},
-        ],
-    )
+    rviz_node = None
+    if launch_rviz:
+        rviz_config_path = os.path.join(pkg_share, "rviz", "view_robot.rviz")
+        rviz_node = Node(
+            package="rviz2",
+            executable="rviz2",
+            name="rviz2",
+            output="screen",
+            arguments=["-d", rviz_config_path],
+            parameters=[
+                robot_description,
+                robot_description_semantic,
+                {"robot_description_kinematics": kinematics_yaml},
+            ],
+        )
     
     # Our Demo node (pick_place_demo)
     pick_place_demo_node = Node(
@@ -126,19 +137,21 @@ def launch_setup(context, *args, **kwargs):
             robot_description,
             robot_description_semantic,
             {"robot_description_kinematics": kinematics_yaml},
-            joint_limits_yaml,
+            {"robot_description_planning": joint_limits_yaml},
         ],
     )
 
-    return [
+    nodes = [
         robot_state_publisher_node,
         ros2_control_node,
         joint_state_broadcaster_spawner,
         ur_manipulator_controller_spawner,
         move_group_node,
-        rviz_node,
         pick_place_demo_node,
     ]
+    if rviz_node:
+        nodes.append(rviz_node)
+    return nodes
 
 def generate_launch_description():
     declared_arguments = []
@@ -149,6 +162,15 @@ def generate_launch_description():
             default_value="ur5e",
             description="Type/series of used UR robot.",
             choices=["ur5", "ur5e"],
+        )
+    )
+    
+    declared_arguments.append(
+        DeclareLaunchArgument(
+            "launch_rviz",
+            default_value="true",
+            description="Launch RViz2 config interface.",
+            choices=["true", "false"],
         )
     )
 
