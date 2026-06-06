@@ -114,7 +114,7 @@ def launch_setup(context, *args, **kwargs):
     # Node: RViz
     rviz_node = None
     if launch_rviz:
-        rviz_config_path = os.path.join(pkg_share, "rviz", "view_robot.rviz")
+        rviz_config_path = os.path.join(pkg_share, "rviz", "pick_place_demo.rviz")
         rviz_node = Node(
             package="rviz2",
             executable="rviz2",
