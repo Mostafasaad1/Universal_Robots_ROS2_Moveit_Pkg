@@ -11,6 +11,22 @@ install(
   DESTINATION share/${PROJECT_NAME}
 )
 
+add_executable(pick_place_demo src/pick_place_demo.cpp)
+target_include_directories(pick_place_demo PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+  $<INSTALL_INTERFACE:include>
+)
+ament_target_dependencies(pick_place_demo
+  rclcpp
+  moveit_ros_planning_interface
+  geometry_msgs
+)
+
+install(TARGETS
+  pick_place_demo
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_export_dependencies(${THIS_PACKAGE_INCLUDE_DEPENDS})
 
 if(BUILD_TESTING)
