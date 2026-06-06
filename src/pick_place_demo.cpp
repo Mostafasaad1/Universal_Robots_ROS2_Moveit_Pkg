@@ -154,6 +154,62 @@ int main(int argc, char** argv)
 
   RCLCPP_INFO(node->get_logger(), "Pick Sequence completed successfully.");
 
+  // --- PLACE SEQUENCE ---
+  RCLCPP_INFO(node->get_logger(), "Starting Place Sequence...");
+
+  // 5. Move to Pre-Place Pose (12cm above the place location)
+  RCLCPP_INFO(node->get_logger(), "Step 5: Moving to Pre-Place Pose...");
+  geometry_msgs::msg::Pose pre_place_pose = pre_grasp_pose;
+  pre_place_pose.position.y = -0.2; // Move to the other side of the table
+
+  if (!planAndExecute(move_group, pre_place_pose, node->get_logger())) {
+    RCLCPP_ERROR(node->get_logger(), "Failed to reach Pre-Place Pose!");
+    rclcpp::shutdown();
+    spin_thread.join();
+    return 1;
+  }
+
+  // 6. Move to Place Pose
+  RCLCPP_INFO(node->get_logger(), "Step 6: Moving to Place Pose...");
+  geometry_msgs::msg::Pose place_pose = pre_place_pose;
+  place_pose.position.z = 0.05; // Rest on the table
+
+  if (!planAndExecute(move_group, place_pose, node->get_logger())) {
+    RCLCPP_ERROR(node->get_logger(), "Failed to reach Place Pose!");
+    rclcpp::shutdown();
+    spin_thread.join();
+    return 1;
+  }
+
+  // 7. Open Gripper (Detach object)
+  RCLCPP_INFO(node->get_logger(), "Step 7: Opening generic gripper (detaching object)...");
+  move_group.detachObject("target_box");
+  std::this_thread::sleep_for(std::chrono::seconds(1));
+
+  // 8. Retreat (Post-Place Pose / Lift)
+  RCLCPP_INFO(node->get_logger(), "Step 8: Retreating...");
+  geometry_msgs::msg::Pose retreat_pose = place_pose;
+  retreat_pose.position.z = 0.2; // Lift back up to 20cm
+
+  if (!planAndExecute(move_group, retreat_pose, node->get_logger())) {
+    RCLCPP_ERROR(node->get_logger(), "Failed to retreat!");
+    rclcpp::shutdown();
+    spin_thread.join();
+    return 1;
+  }
+
+  // 9. Move back to default Joint Home pose
+  RCLCPP_INFO(node->get_logger(), "Step 9: Returning to Home Pose...");
+  std::vector<double> home_joints = {0.0, -1.57, 0.0, -1.57, 0.0, 0.0};
+  move_group.setJointValueTarget(home_joints);
+  if (move_group.move() == moveit::core::MoveItErrorCode::SUCCESS) {
+    RCLCPP_INFO(node->get_logger(), "Returned to Home Pose.");
+  } else {
+    RCLCPP_WARN(node->get_logger(), "Failed to return to Home Pose!");
+  }
+
+  RCLCPP_INFO(node->get_logger(), "Place Sequence completed successfully.");
+
   // Clean shutdown
   rclcpp::shutdown();
   if (spin_thread.joinable()) {
