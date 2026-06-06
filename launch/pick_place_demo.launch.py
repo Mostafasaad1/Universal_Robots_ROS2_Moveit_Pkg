@@ -1,7 +1,8 @@
 import os
 import yaml
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction
+from launch.actions import DeclareLaunchArgument, OpaqueFunction, RegisterEventHandler
+from launch.event_handlers import OnProcessStart
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
@@ -41,8 +42,8 @@ def launch_setup(context, *args, **kwargs):
     
     robot_description = {"robot_description": robot_description_content}
     
-    # Load SRDF
-    srdf_path = os.path.join(pkg_share, "config", "moveit", "ur5e.srdf")
+    # Load SRDF — selected by ur_type (e.g. ur5.srdf or ur5e.srdf)
+    srdf_path = os.path.join(pkg_share, "config", "moveit", f"{ur_type}.srdf")
     srdf_content = load_file(srdf_path)
     robot_description_semantic = {"robot_description_semantic": srdf_content}
     
@@ -144,8 +145,17 @@ def launch_setup(context, *args, **kwargs):
     nodes = [
         robot_state_publisher_node,
         ros2_control_node,
-        joint_state_broadcaster_spawner,
-        ur_manipulator_controller_spawner,
+        # Sequence controller spawners to start only AFTER ros2_control_node is up
+        # Eliminates the race condition where spawners call /controller_manager before it exists
+        RegisterEventHandler(
+            OnProcessStart(
+                target_action=ros2_control_node,
+                on_start=[
+                    joint_state_broadcaster_spawner,
+                    ur_manipulator_controller_spawner,
+                ],
+            )
+        ),
         move_group_node,
         pick_place_demo_node,
     ]

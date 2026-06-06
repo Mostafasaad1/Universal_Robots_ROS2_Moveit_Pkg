@@ -3,6 +3,7 @@ planning_pipelines:
 
 default_planning_pipeline: ompl
 
+# Workspace bounds: arm reaches ~0.85m, centred around robot origin
 ompl:
   planning_plugins:
     - ompl_interface/OMPLPlanner
@@ -13,6 +14,8 @@ ompl:
     - default_planning_request_adapters/CheckStartStateCollision
   response_adapters:
     - default_planning_response_adapters/AddTimeOptimalParameterization
+  # Default workspace volume for all planning groups (metres)
+  default_workspace_bounds: 2.0
   planner_configs:
     RRTConnectkConfigDefault:
       type: geometric::RRTConnect

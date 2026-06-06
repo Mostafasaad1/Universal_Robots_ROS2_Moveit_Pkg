@@ -156,6 +156,10 @@ int main(int argc, char** argv)
   move_group.setPlanningTime(10.0);
   move_group.setNumPlanningAttempts(10);
 
+  // Constrain planning to an explicit workspace volume (metres from base_link)
+  // This removes the "planning volume not specified" warning and speeds up OMPL
+  move_group.setWorkspace(-2.0, -2.0, -2.0, 2.0, 2.0, 2.0);
+
   // Wait a short time for planning scene to sync
   std::this_thread::sleep_for(std::chrono::seconds(2));
 
@@ -211,8 +215,14 @@ int main(int argc, char** argv)
   }
 
   // 3. Close Gripper (Attach object)
+  // touch_links: robot links that are explicitly allowed to remain in contact
+  // with the attached object (prevents false collision detections at grasp height)
   RCLCPP_INFO(node->get_logger(), "Step 3: Closing generic gripper (attaching object)...");
-  move_group.attachObject("target_box", move_group.getEndEffectorLink());
+  std::vector<std::string> touch_links = {
+    "wrist_3_link", "flange", "tool0",
+    "gripper_base_link", "gripper_left_finger", "gripper_right_finger"
+  };
+  move_group.attachObject("target_box", move_group.getEndEffectorLink(), touch_links);
   std::this_thread::sleep_for(std::chrono::seconds(1));
 
   // 4. Lift (Post-Grasp Pose)
@@ -250,9 +260,11 @@ int main(int argc, char** argv)
   }
 
   // 6. Move to Place Pose
+  // Use the same z as the grasp (0.05) so the tool0 is at grasp height;
+  // after detach the planning scene box will rest at the same height it was picked from.
   RCLCPP_INFO(node->get_logger(), "Step 6: Moving to Place Pose...");
   geometry_msgs::msg::Pose place_pose = pre_place_pose;
-  place_pose.position.z = 0.05; // Rest on the table
+  place_pose.position.z = 0.05; // tool0 at grasp height — box rests just above table
 
   if (!planAndExecute(move_group, place_pose, node->get_logger())) {
     RCLCPP_ERROR(node->get_logger(), "Failed to reach Place Pose!");
