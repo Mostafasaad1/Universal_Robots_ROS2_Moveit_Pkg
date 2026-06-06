@@ -51,12 +51,36 @@ void addCollisionObjects(moveit::planning_interface::PlanningSceneInterface& pla
   box_pose.orientation.w = 1.0;
   box_pose.position.x = 0.5;
   box_pose.position.y = 0.2;
-  box_pose.position.z = 0.025;
+  // Add 1mm clearance (0.026 instead of 0.025) so it doesn't perfectly intersect the table
+  box_pose.position.z = 0.026; 
 
   target_box.primitives.push_back(box_primitive);
   target_box.primitive_poses.push_back(box_pose);
   target_box.operation = target_box.ADD;
   collision_objects.push_back(target_box);
+
+  // 3. Create a floor to prevent the robot from planning paths under the ground
+  moveit_msgs::msg::CollisionObject floor;
+  floor.header.frame_id = planning_frame;
+  floor.id = "floor";
+
+  shape_msgs::msg::SolidPrimitive floor_primitive;
+  floor_primitive.type = floor_primitive.BOX;
+  floor_primitive.dimensions.resize(3);
+  floor_primitive.dimensions[floor_primitive.BOX_X] = 3.0;
+  floor_primitive.dimensions[floor_primitive.BOX_Y] = 3.0;
+  floor_primitive.dimensions[floor_primitive.BOX_Z] = 0.05;
+
+  geometry_msgs::msg::Pose floor_pose;
+  floor_pose.orientation.w = 1.0;
+  floor_pose.position.x = 0.0;
+  floor_pose.position.y = 0.0;
+  floor_pose.position.z = -0.025; // Floor surface is at z=0.0
+
+  floor.primitives.push_back(floor_primitive);
+  floor.primitive_poses.push_back(floor_pose);
+  floor.operation = floor.ADD;
+  collision_objects.push_back(floor);
 
   planning_scene_interface.applyCollisionObjects(collision_objects);
 }
