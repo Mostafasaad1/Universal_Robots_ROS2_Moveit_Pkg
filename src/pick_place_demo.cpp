@@ -22,13 +22,13 @@ void addCollisionObjects(moveit::planning_interface::PlanningSceneInterface& pla
   table_primitive.dimensions.resize(3);
   table_primitive.dimensions[table_primitive.BOX_X] = 0.6;
   table_primitive.dimensions[table_primitive.BOX_Y] = 0.6;
-  table_primitive.dimensions[table_primitive.BOX_Z] = 0.1; // 10cm thick table
+  table_primitive.dimensions[table_primitive.BOX_Z] = 0.1;
 
   geometry_msgs::msg::Pose table_pose;
   table_pose.orientation.w = 1.0;
   table_pose.position.x = 0.5;
   table_pose.position.y = 0.0;
-  table_pose.position.z = -0.05; // top of table is at z = 0.0
+  table_pose.position.z = -0.05;
 
   table.primitives.push_back(table_primitive);
   table.primitive_poses.push_back(table_pose);
@@ -45,13 +45,13 @@ void addCollisionObjects(moveit::planning_interface::PlanningSceneInterface& pla
   box_primitive.dimensions.resize(3);
   box_primitive.dimensions[box_primitive.BOX_X] = 0.05;
   box_primitive.dimensions[box_primitive.BOX_Y] = 0.05;
-  box_primitive.dimensions[box_primitive.BOX_Z] = 0.05; // 5cm cube
+  box_primitive.dimensions[box_primitive.BOX_Z] = 0.05;
 
   geometry_msgs::msg::Pose box_pose;
   box_pose.orientation.w = 1.0;
   box_pose.position.x = 0.5;
   box_pose.position.y = 0.2;
-  box_pose.position.z = 0.025; // resting on the table surface (z = 0.0)
+  box_pose.position.z = 0.025;
 
   target_box.primitives.push_back(box_primitive);
   target_box.primitive_poses.push_back(box_pose);
@@ -59,6 +59,20 @@ void addCollisionObjects(moveit::planning_interface::PlanningSceneInterface& pla
   collision_objects.push_back(target_box);
 
   planning_scene_interface.applyCollisionObjects(collision_objects);
+}
+
+bool planAndExecute(moveit::planning_interface::MoveGroupInterface& move_group, const geometry_msgs::msg::Pose& target_pose, rclcpp::Logger logger)
+{
+  move_group.setPoseTarget(target_pose);
+  moveit::planning_interface::MoveGroupInterface::Plan my_plan;
+  bool success = (move_group.plan(my_plan) == moveit::core::MoveItErrorCode::SUCCESS);
+  if (success) {
+    RCLCPP_INFO(logger, "Planning succeeded. Executing...");
+    move_group.execute(my_plan);
+    return true;
+  }
+  RCLCPP_ERROR(logger, "Planning failed!");
+  return false;
 }
 
 int main(int argc, char** argv)
@@ -78,10 +92,67 @@ int main(int argc, char** argv)
   moveit::planning_interface::MoveGroupInterface move_group(node, "ur_manipulator");
   moveit::planning_interface::PlanningSceneInterface planning_scene_interface;
 
+  // Wait a short time for planning scene to sync
+  std::this_thread::sleep_for(std::chrono::seconds(2));
+
   std::string planning_frame = move_group.getPlanningFrame();
   RCLCPP_INFO(node->get_logger(), "Adding target box and table to planning scene...");
   addCollisionObjects(planning_scene_interface, planning_frame);
-  RCLCPP_INFO(node->get_logger(), "Target box and table added.");
+  
+  // Wait for the objects to be visible
+  std::this_thread::sleep_for(std::chrono::seconds(1));
+
+  // --- PICK SEQUENCE ---
+  RCLCPP_INFO(node->get_logger(), "Starting Pick Sequence...");
+
+  // 1. Move to Pre-Grasp Pose (12cm above the target box)
+  RCLCPP_INFO(node->get_logger(), "Step 1: Moving to Pre-Grasp Pose...");
+  geometry_msgs::msg::Pose pre_grasp_pose;
+  pre_grasp_pose.orientation.x = 1.0; // Pointing straight down (roll = pi)
+  pre_grasp_pose.orientation.y = 0.0;
+  pre_grasp_pose.orientation.z = 0.0;
+  pre_grasp_pose.orientation.w = 0.0;
+  pre_grasp_pose.position.x = 0.5;
+  pre_grasp_pose.position.y = 0.2;
+  pre_grasp_pose.position.z = 0.15;
+  
+  if (!planAndExecute(move_group, pre_grasp_pose, node->get_logger())) {
+    RCLCPP_ERROR(node->get_logger(), "Failed to reach Pre-Grasp Pose!");
+    rclcpp::shutdown();
+    spin_thread.join();
+    return 1;
+  }
+
+  // 2. Move to Grasp Pose (touching the box)
+  RCLCPP_INFO(node->get_logger(), "Step 2: Moving to Grasp Pose...");
+  geometry_msgs::msg::Pose grasp_pose = pre_grasp_pose;
+  grasp_pose.position.z = 0.05; // exact center of the box
+
+  if (!planAndExecute(move_group, grasp_pose, node->get_logger())) {
+    RCLCPP_ERROR(node->get_logger(), "Failed to reach Grasp Pose!");
+    rclcpp::shutdown();
+    spin_thread.join();
+    return 1;
+  }
+
+  // 3. Close Gripper (Attach object)
+  RCLCPP_INFO(node->get_logger(), "Step 3: Closing generic gripper (attaching object)...");
+  move_group.attachObject("target_box", move_group.getEndEffectorLink());
+  std::this_thread::sleep_for(std::chrono::seconds(1));
+
+  // 4. Lift (Post-Grasp Pose)
+  RCLCPP_INFO(node->get_logger(), "Step 4: Lifting object...");
+  geometry_msgs::msg::Pose lift_pose = grasp_pose;
+  lift_pose.position.z = 0.2; // 20cm above the table
+
+  if (!planAndExecute(move_group, lift_pose, node->get_logger())) {
+    RCLCPP_ERROR(node->get_logger(), "Failed to lift object!");
+    rclcpp::shutdown();
+    spin_thread.join();
+    return 1;
+  }
+
+  RCLCPP_INFO(node->get_logger(), "Pick Sequence completed successfully.");
 
   // Clean shutdown
   rclcpp::shutdown();
