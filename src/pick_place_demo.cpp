@@ -7,6 +7,8 @@
 #include <memory>
 #include <thread>
 #include <vector>
+#include <moveit/trajectory_processing/time_optimal_trajectory_generation.hpp>
+#include <moveit/robot_state/robot_state.hpp>
 
 void addCollisionObjects(moveit::planning_interface::PlanningSceneInterface& planning_scene_interface, const std::string& planning_frame)
 {
@@ -43,16 +45,16 @@ void addCollisionObjects(moveit::planning_interface::PlanningSceneInterface& pla
   shape_msgs::msg::SolidPrimitive box_primitive;
   box_primitive.type = box_primitive.BOX;
   box_primitive.dimensions.resize(3);
-  box_primitive.dimensions[box_primitive.BOX_X] = 0.05;
-  box_primitive.dimensions[box_primitive.BOX_Y] = 0.05;
-  box_primitive.dimensions[box_primitive.BOX_Z] = 0.05;
+  box_primitive.dimensions[box_primitive.BOX_X] = 0.02;
+  box_primitive.dimensions[box_primitive.BOX_Y] = 0.02;
+  box_primitive.dimensions[box_primitive.BOX_Z] = 0.04;
 
   geometry_msgs::msg::Pose box_pose;
   box_pose.orientation.w = 1.0;
   box_pose.position.x = 0.5;
-  box_pose.position.y = 0.2;
-  // Add 1mm clearance (0.026 instead of 0.025) so it doesn't perfectly intersect the table
-  box_pose.position.z = 0.026; 
+  box_pose.position.y = 0.0;
+  // Add 1mm clearance (0.021 instead of 0.020) so it doesn't perfectly intersect the table
+  box_pose.position.z = 0.021; 
 
   target_box.primitives.push_back(box_primitive);
   target_box.primitive_poses.push_back(box_pose);
@@ -75,7 +77,9 @@ void addCollisionObjects(moveit::planning_interface::PlanningSceneInterface& pla
   floor_pose.orientation.w = 1.0;
   floor_pose.position.x = 0.0;
   floor_pose.position.y = 0.0;
-  floor_pose.position.z = -0.025; // Floor surface is at z=0.0
+  // Lower the floor 5mm so its top surface (z=-0.005) clears the robot
+  // base_link_inertia collision mesh which extends slightly below z=0
+  floor_pose.position.z = -0.030; // top of floor is at z = -0.030 + 0.025 = -0.005
 
   floor.primitives.push_back(floor_primitive);
   floor.primitive_poses.push_back(floor_pose);
@@ -102,7 +106,7 @@ void addObstacle(moveit::planning_interface::PlanningSceneInterface& planning_sc
   geometry_msgs::msg::Pose cylinder_pose;
   cylinder_pose.orientation.w = 1.0;
   cylinder_pose.position.x = 0.5;
-  cylinder_pose.position.y = 0.0;
+  cylinder_pose.position.y = -0.15; // placed exactly between pick (y=0) and place (y=-0.3)
   cylinder_pose.position.z = 0.1; // resting on the table (center at z=0.1)
 
   obstacle.primitives.push_back(cylinder_primitive);
@@ -135,6 +139,50 @@ bool planAndExecute(moveit::planning_interface::MoveGroupInterface& move_group, 
   return true;
 }
 
+bool planAndExecuteCartesian(moveit::planning_interface::MoveGroupInterface& move_group, const geometry_msgs::msg::Pose& target_pose, rclcpp::Logger logger)
+{
+  std::vector<geometry_msgs::msg::Pose> waypoints;
+  waypoints.push_back(target_pose);
+
+  moveit_msgs::msg::RobotTrajectory trajectory;
+  const double jump_threshold = 0.0;
+  const double eef_step = 0.01;
+  
+  double fraction = move_group.computeCartesianPath(waypoints, eef_step, jump_threshold, trajectory);
+  RCLCPP_INFO(logger, "Cartesian path computed (%.2f%% achieved)", fraction * 100.0);
+  
+  if (fraction < 0.9) {
+    RCLCPP_ERROR(logger, "Cartesian planning failed! (fraction < 0.9)");
+    return false;
+  }
+
+  // Use the TimeOptimalParameterization to add velocity/acceleration timestamps
+  moveit::core::RobotModelConstPtr robot_model = move_group.getRobotModel();
+  moveit::core::RobotState robot_state(robot_model);
+  robot_state.setToDefaultValues();
+  robot_trajectory::RobotTrajectory rt(robot_model, move_group.getName());
+  rt.setRobotTrajectoryMsg(robot_state, trajectory);
+  
+  trajectory_processing::TimeOptimalTrajectoryGeneration totg;
+  bool success = totg.computeTimeStamps(rt, 1.0, 1.0);
+  if (!success) {
+    RCLCPP_ERROR(logger, "Failed to compute timestamps for Cartesian trajectory.");
+    return false;
+  }
+  
+  rt.getRobotTrajectoryMsg(trajectory);
+
+  RCLCPP_INFO(logger, "Executing Cartesian trajectory...");
+  auto exec_result = move_group.execute(trajectory);
+  if (exec_result != moveit::core::MoveItErrorCode::SUCCESS) {
+    RCLCPP_ERROR(logger, "Cartesian execution failed! Error code: %d", exec_result.val);
+    return false;
+  }
+  
+  RCLCPP_INFO(logger, "Cartesian trajectory execution completed successfully.");
+  return true;
+}
+
 int main(int argc, char** argv)
 {
   rclcpp::init(argc, argv);
@@ -155,10 +203,6 @@ int main(int argc, char** argv)
   // Set planning parameters for reliability
   move_group.setPlanningTime(10.0);
   move_group.setNumPlanningAttempts(10);
-
-  // Constrain planning to an explicit workspace volume (metres from base_link)
-  // This removes the "planning volume not specified" warning and speeds up OMPL
-  move_group.setWorkspace(-2.0, -2.0, -2.0, 2.0, 2.0, 2.0);
 
   // Wait a short time for planning scene to sync
   std::this_thread::sleep_for(std::chrono::seconds(2));
@@ -181,6 +225,16 @@ int main(int argc, char** argv)
   // Wait for the objects to be visible
   std::this_thread::sleep_for(std::chrono::seconds(1));
 
+  // --- INITIALIZATION ---
+  RCLCPP_INFO(node->get_logger(), "Step 0: Moving to Home (Up) Pose to ensure a clear starting state...");
+  std::vector<double> home_joints = {0.0, -1.57, 0.0, -1.57, 0.0, 0.0};
+  move_group.setJointValueTarget(home_joints);
+  if (move_group.move() == moveit::core::MoveItErrorCode::SUCCESS) {
+    RCLCPP_INFO(node->get_logger(), "Reached Home Pose.");
+  } else {
+    RCLCPP_WARN(node->get_logger(), "Failed to reach Home Pose! Planning may be degraded.");
+  }
+
   // --- PICK SEQUENCE ---
   RCLCPP_INFO(node->get_logger(), "Starting Pick Sequence...");
 
@@ -192,8 +246,8 @@ int main(int argc, char** argv)
   pre_grasp_pose.orientation.z = 0.0;
   pre_grasp_pose.orientation.w = 0.0;
   pre_grasp_pose.position.x = 0.5;
-  pre_grasp_pose.position.y = 0.2;
-  pre_grasp_pose.position.z = 0.15;
+  pre_grasp_pose.position.y = 0.0;
+  pre_grasp_pose.position.z = 0.25; // Safe distance above (tool0 at 25cm, fingertips at 16cm)
   
   if (!planAndExecute(move_group, pre_grasp_pose, node->get_logger())) {
     RCLCPP_ERROR(node->get_logger(), "Failed to reach Pre-Grasp Pose!");
@@ -202,12 +256,14 @@ int main(int argc, char** argv)
     return 1;
   }
 
-  // 2. Move to Grasp Pose (touching the box)
-  RCLCPP_INFO(node->get_logger(), "Step 2: Moving to Grasp Pose...");
+  // 2. Move to Grasp Pose (touching the box) -> Use Cartesian straight line
+  RCLCPP_INFO(node->get_logger(), "Step 2: Moving to Grasp Pose (Cartesian approach)...");
   geometry_msgs::msg::Pose grasp_pose = pre_grasp_pose;
-  grasp_pose.position.z = 0.05; // exact center of the box
+  // Box center is at z=0.021. Gripper is 0.09 long.
+  // tool0 must be at 0.021 + 0.09 = 0.111 to grasp the box center.
+  grasp_pose.position.z = 0.111;
 
-  if (!planAndExecute(move_group, grasp_pose, node->get_logger())) {
+  if (!planAndExecuteCartesian(move_group, grasp_pose, node->get_logger())) {
     RCLCPP_ERROR(node->get_logger(), "Failed to reach Grasp Pose!");
     rclcpp::shutdown();
     spin_thread.join();
@@ -225,12 +281,12 @@ int main(int argc, char** argv)
   move_group.attachObject("target_box", move_group.getEndEffectorLink(), touch_links);
   std::this_thread::sleep_for(std::chrono::seconds(1));
 
-  // 4. Lift (Post-Grasp Pose)
-  RCLCPP_INFO(node->get_logger(), "Step 4: Lifting object...");
+  // 4. Lift (Post-Grasp Pose) -> Use Cartesian straight line
+  RCLCPP_INFO(node->get_logger(), "Step 4: Lifting object (Cartesian retreat)...");
   geometry_msgs::msg::Pose lift_pose = grasp_pose;
-  lift_pose.position.z = 0.2; // 20cm above the table
+  lift_pose.position.z = 0.25; // 25cm above the table
 
-  if (!planAndExecute(move_group, lift_pose, node->get_logger())) {
+  if (!planAndExecuteCartesian(move_group, lift_pose, node->get_logger())) {
     RCLCPP_ERROR(node->get_logger(), "Failed to lift object!");
     rclcpp::shutdown();
     spin_thread.join();
@@ -250,7 +306,7 @@ int main(int argc, char** argv)
   // 5. Move to Pre-Place Pose (12cm above the place location)
   RCLCPP_INFO(node->get_logger(), "Step 5: Moving to Pre-Place Pose...");
   geometry_msgs::msg::Pose pre_place_pose = pre_grasp_pose;
-  pre_place_pose.position.y = -0.2; // Move to the other side of the table
+  pre_place_pose.position.y = -0.3; // Move to the right of the table
 
   if (!planAndExecute(move_group, pre_place_pose, node->get_logger())) {
     RCLCPP_ERROR(node->get_logger(), "Failed to reach Pre-Place Pose!");
@@ -259,14 +315,14 @@ int main(int argc, char** argv)
     return 1;
   }
 
-  // 6. Move to Place Pose
-  // Use the same z as the grasp (0.05) so the tool0 is at grasp height;
+  // 6. Move to Place Pose -> Use Cartesian straight line
+  // Use the same z as the grasp (0.111) so the tool0 is at grasp height;
   // after detach the planning scene box will rest at the same height it was picked from.
-  RCLCPP_INFO(node->get_logger(), "Step 6: Moving to Place Pose...");
+  RCLCPP_INFO(node->get_logger(), "Step 6: Moving to Place Pose (Cartesian approach)...");
   geometry_msgs::msg::Pose place_pose = pre_place_pose;
-  place_pose.position.z = 0.05; // tool0 at grasp height — box rests just above table
+  place_pose.position.z = 0.111; // tool0 at grasp height — box rests just above table
 
-  if (!planAndExecute(move_group, place_pose, node->get_logger())) {
+  if (!planAndExecuteCartesian(move_group, place_pose, node->get_logger())) {
     RCLCPP_ERROR(node->get_logger(), "Failed to reach Place Pose!");
     rclcpp::shutdown();
     spin_thread.join();
@@ -278,12 +334,12 @@ int main(int argc, char** argv)
   move_group.detachObject("target_box");
   std::this_thread::sleep_for(std::chrono::seconds(1));
 
-  // 8. Retreat (Post-Place Pose / Lift)
-  RCLCPP_INFO(node->get_logger(), "Step 8: Retreating...");
+  // 8. Retreat (Post-Place Pose / Lift) -> Use Cartesian straight line
+  RCLCPP_INFO(node->get_logger(), "Step 8: Retreating (Cartesian retreat)...");
   geometry_msgs::msg::Pose retreat_pose = place_pose;
-  retreat_pose.position.z = 0.2; // Lift back up to 20cm
+  retreat_pose.position.z = 0.25; // Lift back up to 25cm
 
-  if (!planAndExecute(move_group, retreat_pose, node->get_logger())) {
+  if (!planAndExecuteCartesian(move_group, retreat_pose, node->get_logger())) {
     RCLCPP_ERROR(node->get_logger(), "Failed to retreat!");
     rclcpp::shutdown();
     spin_thread.join();
@@ -292,7 +348,7 @@ int main(int argc, char** argv)
 
   // 9. Move back to default Joint Home pose
   RCLCPP_INFO(node->get_logger(), "Step 9: Returning to Home Pose...");
-  std::vector<double> home_joints = {0.0, -1.57, 0.0, -1.57, 0.0, 0.0};
+  // home_joints is already defined in Step 0
   move_group.setJointValueTarget(home_joints);
   if (move_group.move() == moveit::core::MoveItErrorCode::SUCCESS) {
     RCLCPP_INFO(node->get_logger(), "Returned to Home Pose.");

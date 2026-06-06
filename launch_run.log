@@ -1,0 +1,372 @@
+[INFO] [launch]: All log files can be found below /home/mox/.ros/log/2026-06-06-22-44-50-560578-mox-Latitude-3420-43519
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [43523]
+[INFO] [ros2_control_node-2]: process started with pid [43524]
+[INFO] [move_group-3]: process started with pid [43525]
+[INFO] [pick_place_demo-4]: process started with pid [43526]
+[INFO] [spawner-5]: process started with pid [43527]
+[INFO] [spawner-6]: process started with pid [43528]
+[robot_state_publisher-1] [INFO] [1780775091.195038109] [robot_state_publisher]: Robot initialized
+[ros2_control_node-2] [INFO] [1780775091.286186567] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+[ros2_control_node-2] [INFO] [1780775091.304611775] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+[ros2_control_node-2] [INFO] [1780775091.323931462] [controller_manager]: update rate is 100 Hz
+[ros2_control_node-2] [INFO] [1780775091.324097014] [controller_manager]: Overruns handling is : enabled
+[ros2_control_node-2] [INFO] [1780775091.324111527] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+[ros2_control_node-2] [WARN] [1780775091.327881350] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+[ros2_control_node-2] [INFO] [1780775091.330320016] [controller_manager]: Received robot description from topic.
+[ros2_control_node-2] [INFO] [1780775091.330411919] [controller_manager]: Enforcing command limits is disabled. Command limits from URDF will be ignored.
+[pick_place_demo-4] [INFO] [1780775091.336719199] [pick_place_demo]: Initializing MoveGroupInterface and PlanningSceneInterface...
+[move_group-3] [INFO] [1780775091.344297640] [move_group.moveit.moveit.ros.rdf_loader]: Loaded robot model in 0.00829126 seconds
+[move_group-3] [INFO] [1780775091.344628748] [move_group.moveit.moveit.core.robot_model]: Loading robot model 'ur'...
+[ros2_control_node-2] [INFO] [1780775091.347035871] [controller_manager]: Loading hardware 'ur' 
+[ros2_control_node-2] [INFO] [1780775091.349807234] [controller_manager]: Loaded hardware 'ur' from plugin 'mock_components/GenericSystem'
+[ros2_control_node-2] [INFO] [1780775091.351149674] [controller_manager]: Initialize hardware 'ur' 
+[move_group-3] [INFO] [1780775091.378389962] [move_group.moveit.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'ur_manipulator': 1 1 1 1 1 1
+[pick_place_demo-4] [INFO] [1780775091.385954623] [moveit_4175678625.moveit.ros.rdf_loader]: Loaded robot model in 0.00839958 seconds
+[pick_place_demo-4] [INFO] [1780775091.386953390] [moveit_4175678625.moveit.core.robot_model]: Loading robot model 'ur'...
+[ros2_control_node-2] [INFO] [1780775091.408131641] [controller_manager]: Successful initialization of hardware 'ur'
+[ros2_control_node-2] [INFO] [1780775091.408793884] [controller_manager]: Activating component 'ur'.
+[ros2_control_node-2] [INFO] [1780775091.408838657] [resource_manager]: 'configure' hardware 'ur' 
+[ros2_control_node-2] [INFO] [1780775091.408864486] [resource_manager]: Successful 'configure' of hardware 'ur'
+[ros2_control_node-2] [INFO] [1780775091.408881043] [resource_manager]: 'activate' hardware 'ur' 
+[ros2_control_node-2] [INFO] [1780775091.408894389] [resource_manager]: Successful 'activate' of hardware 'ur'
+[ros2_control_node-2] [INFO] [1780775091.409013144] [controller_manager]: Registering statistics for : ur
+[ros2_control_node-2] [INFO] [1780775091.409136544] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+[pick_place_demo-4] [INFO] [1780775091.428622237] [moveit_4175678625.moveit.kinematics.kdl_kinematics_plugin]: Joint weights for group 'ur_manipulator': 1 1 1 1 1 1
+[move_group-3] [INFO] [1780775091.493443227] [move_group.moveit.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+[move_group-3] [INFO] [1780775091.493679873] [move_group.moveit.moveit.ros.moveit_cpp]: Listening to 'joint_states' for joint states
+[move_group-3] [INFO] [1780775091.494835303] [move_group.moveit.moveit.ros.current_state_monitor]: Listening to joint states on topic 'joint_states'
+[move_group-3] [INFO] [1780775091.497321705] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to '/attached_collision_object' for attached collision objects
+[move_group-3] [INFO] [1780775091.497408477] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopping existing planning scene publisher.
+[move_group-3] [INFO] [1780775091.498213415] [move_group.moveit.moveit.ros.planning_scene_monitor]: Stopped publishing maintained planning scene.
+[move_group-3] [INFO] [1780775091.500908511] [move_group.moveit.moveit.ros.planning_scene_monitor]: Publishing maintained planning scene on 'monitored_planning_scene'
+[move_group-3] [INFO] [1780775091.501215402] [move_group.moveit.moveit.ros.planning_scene_monitor]: Starting planning scene monitor
+[move_group-3] [INFO] [1780775091.503971291] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to '/planning_scene'
+[move_group-3] [INFO] [1780775091.504149185] [move_group.moveit.moveit.ros.planning_scene_monitor]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+[move_group-3] [INFO] [1780775091.508050587] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to 'collision_object'
+[move_group-3] [INFO] [1780775091.508871462] [move_group.moveit.moveit.ros.planning_scene_monitor]: Listening to 'planning_scene_world' for planning scene world geometry
+[move_group-3] [WARN] [1780775091.509220465] [move_group.moveit.moveit.ros.occupancy_map_monitor]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+[move_group-3] [ERROR] [1780775091.509241648] [move_group.moveit.moveit.ros.occupancy_map_monitor]: No 3D sensor plugin(s) defined for octomap updates
+[move_group-3] [INFO] [1780775091.544455723] [move_group.moveit.moveit.ros.planning_pipeline]: Successfully loaded planner 'OMPL'
+[move_group-3] [INFO] [1780775091.545691043] [move_group]: Try loading adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-3] [INFO] [1780775091.548707617] [move_group]: Loaded adapter 'default_planning_request_adapters/ResolveConstraintFrames'
+[move_group-3] [INFO] [1780775091.548831737] [move_group]: Try loading adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-3] [INFO] [1780775091.549923165] [move_group]: Loaded adapter 'default_planning_request_adapters/ValidateWorkspaceBounds'
+[move_group-3] [INFO] [1780775091.550010483] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-3] [INFO] [1780775091.550107555] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateBounds'
+[move_group-3] [INFO] [1780775091.550117442] [move_group]: Try loading adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-3] [INFO] [1780775091.550153654] [move_group]: Loaded adapter 'default_planning_request_adapters/CheckStartStateCollision'
+[move_group-3] [INFO] [1780775091.553799523] [move_group]: Try loading adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-3] [INFO] [1780775091.559464508] [move_group]: Loaded adapter 'default_planning_response_adapters/AddTimeOptimalParameterization'
+[move_group-3] [WARN] [1780775091.560591468] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Parameter '~moveit_controller_manager' is not specified but only one matching plugin was found: 'moveit_simple_controller_manager/MoveItSimpleControllerManager'. Using that one.
+[move_group-3] [INFO] [1780775091.637979993] [move_group.moveit.moveit.plugins.simple_controller_manager]: Added FollowJointTrajectory controller for ur_manipulator_controller
+[move_group-3] [INFO] [1780775091.638698588] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775091.638800194] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775091.641272423] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Trajectory execution is not managing controllers
+[move_group-3] [INFO] [1780775091.641333688] [move_group]: MoveGroup debug mode is ON
+[move_group-3] [INFO] [1780775091.709476996] [move_group.moveit.moveit.ros.move_group.executable]: 
+[move_group-3] 
+[move_group-3] ********************************************************
+[move_group-3] * MoveGroup using: 
+[move_group-3] *     - apply_planning_scene_service
+[move_group-3] *     - clear_octomap_service
+[move_group-3] *     - get_group_urdf
+[move_group-3] *     - load_geometry_from_file
+[move_group-3] *     - CartesianPathService
+[move_group-3] *     - execute_trajectory_action
+[move_group-3] *     - get_planning_scene_service
+[move_group-3] *     - kinematics_service
+[move_group-3] *     - move_action
+[move_group-3] *     - motion_plan_service
+[move_group-3] *     - query_planners_service
+[move_group-3] *     - state_validation_service
+[move_group-3] *     - save_geometry_to_file
+[move_group-3] ********************************************************
+[move_group-3] 
+[move_group-3] [INFO] [1780775091.709547828] [move_group.moveit.moveit.ros.move_group.context]: MoveGroup context using pipeline ompl
+[move_group-3] [INFO] [1780775091.709564650] [move_group.moveit.moveit.ros.move_group.context]: MoveGroup context initialization complete
+[move_group-3] [96mLoading 'move_group/ApplyPlanningSceneService'...[0m
+[move_group-3] [96mLoading 'move_group/ClearOctomapService'...[0m
+[move_group-3] [96mLoading 'move_group/GetUrdfService'...[0m
+[move_group-3] [96mLoading 'move_group/LoadGeometryFromFileService'...[0m
+[move_group-3] [96mLoading 'move_group/MoveGroupCartesianPathService'...[0m
+[move_group-3] [96mLoading 'move_group/MoveGroupExecuteTrajectoryAction'...[0m
+[move_group-3] [96mLoading 'move_group/MoveGroupGetPlanningSceneService'...[0m
+[move_group-3] [96mLoading 'move_group/MoveGroupKinematicsService'...[0m
+[move_group-3] [96mLoading 'move_group/MoveGroupMoveAction'...[0m
+[move_group-3] [96mLoading 'move_group/MoveGroupPlanService'...[0m
+[move_group-3] [96mLoading 'move_group/MoveGroupQueryPlannersService'...[0m
+[move_group-3] [96mLoading 'move_group/MoveGroupStateValidationService'...[0m
+[move_group-3] [96mLoading 'move_group/SaveGeometryToFileService'...[0m
+[move_group-3] 
+[move_group-3] [92mYou can start planning now![0m
+[move_group-3] 
+[pick_place_demo-4] [INFO] [1780775091.710748520] [moveit_4175678625.moveit.ros.move_group_interface]: Ready to take commands for planning group ur_manipulator.
+[spawner-5] [INFO] [1780775092.546451670] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ros2_control_node-2] [INFO] [1780775092.804604403] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [1780775092.804686365] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1780775092.807470451] [controller_manager]: Controller 'joint_state_broadcaster' node arguments: --ros-args --params-file /tmp/launch_params_28nmb_g1 --params-file /home/mox/projects/Universal_Robots_ROS2_Moveit_Pkg/install/ur_description/share/ur_description/config/moveit/ros2_controllers.yaml 
+[spawner-5] [INFO] [1780775092.834509969] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [1780775092.838093821] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [1780775092.838296713] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[ros2_control_node-2] [INFO] [1780775092.854533564] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [1780775092.859768161] [controller_manager]: Successfully switched controllers!
+[spawner-5] [INFO] [1780775092.871937611] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+[spawner-6] [INFO] [1780775093.055187029] [spawner_ur_manipulator_controller]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [spawner-5]: process has finished cleanly [pid 43527]
+[ros2_control_node-2] [INFO] [1780775093.309306572] [controller_manager]: Loading controller : 'ur_manipulator_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+[ros2_control_node-2] [INFO] [1780775093.309359871] [controller_manager]: Loading controller 'ur_manipulator_controller'
+[ros2_control_node-2] [INFO] [1780775093.311746010] [controller_manager]: Controller 'ur_manipulator_controller' node arguments: --ros-args --params-file /tmp/launch_params_28nmb_g1 --params-file /home/mox/projects/Universal_Robots_ROS2_Moveit_Pkg/install/ur_description/share/ur_description/config/moveit/ros2_controllers.yaml 
+[spawner-6] [INFO] [1780775093.341479945] [spawner_ur_manipulator_controller]: Loaded ur_manipulator_controller
+[ros2_control_node-2] [INFO] [1780775093.342772195] [controller_manager]: Configuring controller: 'ur_manipulator_controller'
+[ros2_control_node-2] [INFO] [1780775093.343001669] [ur_manipulator_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ros2_control_node-2] [INFO] [1780775093.343027625] [ur_manipulator_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ros2_control_node-2] [INFO] [1780775093.343050462] [ur_manipulator_controller]: Using 'splines' interpolation method.
+[ros2_control_node-2] [INFO] [1780775093.345375977] [ur_manipulator_controller]: Action status changes will be monitored at 20.00 Hz.
+[ros2_control_node-2] [INFO] [1780775093.361217612] [ur_manipulator_controller]: Setting initial scaling factor to 1.000000
+[ros2_control_node-2] [INFO] [1780775093.361256782] [ur_manipulator_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+[ros2_control_node-2] [INFO] [1780775093.372923622] [controller_manager]: Activating controllers: [ ur_manipulator_controller ]
+[ros2_control_node-2] [INFO] [1780775093.382500488] [controller_manager]: Successfully switched controllers!
+[spawner-6] [INFO] [1780775093.391325213] [spawner_ur_manipulator_controller]: Configured and activated ur_manipulator_controller
+[INFO] [spawner-6]: process has finished cleanly [pid 43528]
+[pick_place_demo-4] [INFO] [1780775093.774307852] [pick_place_demo]: Planning Group: ur_manipulator
+[pick_place_demo-4] [INFO] [1780775093.774360458] [pick_place_demo]: Planning Frame: world
+[pick_place_demo-4] [INFO] [1780775093.774364452] [pick_place_demo]: End Effector Link: tool0
+[pick_place_demo-4] [INFO] [1780775093.774370888] [pick_place_demo]: Active Joints:
+[pick_place_demo-4] [INFO] [1780775093.774374737] [pick_place_demo]:   - base_link-base_link_inertia
+[pick_place_demo-4] [INFO] [1780775093.774378043] [pick_place_demo]:   - shoulder_pan_joint
+[pick_place_demo-4] [INFO] [1780775093.774381041] [pick_place_demo]:   - shoulder_lift_joint
+[pick_place_demo-4] [INFO] [1780775093.774384132] [pick_place_demo]:   - elbow_joint
+[pick_place_demo-4] [INFO] [1780775093.774387198] [pick_place_demo]:   - wrist_1_joint
+[pick_place_demo-4] [INFO] [1780775093.774390119] [pick_place_demo]:   - wrist_2_joint
+[pick_place_demo-4] [INFO] [1780775093.774393016] [pick_place_demo]:   - wrist_3_joint
+[pick_place_demo-4] [INFO] [1780775093.774406769] [pick_place_demo]:   - wrist_3-flange
+[pick_place_demo-4] [INFO] [1780775093.774410057] [pick_place_demo]:   - flange-tool0
+[pick_place_demo-4] [INFO] [1780775093.774413068] [pick_place_demo]: Adding target box and table to planning scene...
+[pick_place_demo-4] [INFO] [1780775094.775558711] [pick_place_demo]: Step 0: Moving to Home (Up) Pose to ensure a clear starting state...
+[move_group-3] [INFO] [1780775094.776162401] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[pick_place_demo-4] [INFO] [1780775094.776322821] [moveit_4175678625.moveit.ros.move_group_interface]: Plan and Execute request accepted
+[pick_place_demo-4] [INFO] [1780775094.783147047] [moveit_4175678625.moveit.ros.move_group_interface]: Plan and Execute request complete!
+[pick_place_demo-4] [INFO] [1780775094.783823134] [pick_place_demo]: Reached Home Pose.
+[pick_place_demo-4] [INFO] [1780775094.783931441] [pick_place_demo]: Starting Pick Sequence...
+[pick_place_demo-4] [INFO] [1780775094.783947030] [pick_place_demo]: Step 1: Moving to Pre-Grasp Pose...
+[pick_place_demo-4] [INFO] [1780775094.784701058] [moveit_4175678625.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-3] [INFO] [1780775094.776448141] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-3] [INFO] [1780775094.781264503] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[move_group-3] [INFO] [1780775094.782009063] [move_group.moveit.moveit.ros.move_group.move_action]: Goal constraints are already satisfied. No need to plan or execute any motions
+[move_group-3] [INFO] [1780775094.782284687] [move_group.moveit.moveit.ros.move_group.move_action]: Requested path and goal constraints are already met.
+[move_group-3] [INFO] [1780775094.786362633] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-3] [INFO] [1780775094.786626288] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[pick_place_demo-4] [INFO] [1780775094.786673494] [moveit_4175678625.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-3] [INFO] [1780775094.790743335] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-3] [INFO] [1780775094.791476311] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-3] [INFO] [1780775094.791588532] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-3] [WARN] [1780775094.791602720] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-3] [INFO] [1780775094.791627461] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-3] [INFO] [1780775094.791744782] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-3] [INFO] [1780775094.793208407] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'ur_manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-3] [INFO] [1780775094.793431477] [move_group]: Calling Planner 'OMPL'
+[move_group-3] [INFO] [1780775094.833661042] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-3] [WARN] [1780775094.868827595] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-3] [INFO] [1780775094.869362063] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[pick_place_demo-4] [INFO] [1780775094.871507418] [moveit_4175678625.moveit.ros.move_group_interface]: Planning request complete!
+[pick_place_demo-4] [INFO] [1780775094.871926970] [moveit_4175678625.moveit.ros.move_group_interface]: time taken to generate plan: 0.0381926 seconds
+[pick_place_demo-4] [INFO] [1780775094.871960222] [pick_place_demo]: Planning succeeded. Executing trajectory...
+[move_group-3] [INFO] [1780775094.872901346] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[pick_place_demo-4] [INFO] [1780775094.873051473] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-3] [INFO] [1780775094.873100928] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775094.873139599] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775094.873479783] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-3] [INFO] [1780775094.881763465] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-3] [INFO] [1780775094.882183309] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775094.882249126] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775094.882790726] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to ur_manipulator_controller
+[ros2_control_node-2] [INFO] [1780775094.885831584] [ur_manipulator_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1780775094.886020625] [ur_manipulator_controller]: Accepted new action goal
+[move_group-3] [INFO] [1780775094.886519271] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: ur_manipulator_controller started execution
+[move_group-3] [INFO] [1780775094.886553630] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1780775113.489752075] [ur_manipulator_controller]: Goal reached, success!
+[move_group-3] [INFO] [1780775113.537983155] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'ur_manipulator_controller' successfully finished
+[move_group-3] [INFO] [1780775113.560324492] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-3] [INFO] [1780775113.560570839] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[pick_place_demo-4] [INFO] [1780775113.561146143] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request success!
+[pick_place_demo-4] [INFO] [1780775113.562177432] [pick_place_demo]: Trajectory execution completed successfully.
+[pick_place_demo-4] [INFO] [1780775113.562244701] [pick_place_demo]: Step 2: Moving to Grasp Pose (Cartesian approach)...
+[move_group-3] [INFO] [1780775113.563064244] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Received request to compute Cartesian path
+[move_group-3] [INFO] [1780775113.563160803] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Attempting to follow 1 waypoints for link 'tool0' using a step of 0.010000 m and jump threshold 0.000000 (in global reference frame)
+[move_group-3] [INFO] [1780775113.567125702] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Computed Cartesian path with 15 points (followed 100.000000% of requested trajectory)
+[pick_place_demo-4] [INFO] [1780775113.572602979] [pick_place_demo]: Cartesian path computed (100.00% achieved)
+[pick_place_demo-4] [INFO] [1780775113.574713882] [pick_place_demo]: Executing Cartesian trajectory...
+[move_group-3] [INFO] [1780775113.576635397] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[pick_place_demo-4] [INFO] [1780775113.576753922] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-3] [INFO] [1780775113.576807954] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775113.576859761] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775113.576995924] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-3] [INFO] [1780775113.579860705] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-3] [INFO] [1780775113.579927654] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775113.579946131] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775113.580037871] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to ur_manipulator_controller
+[ros2_control_node-2] [INFO] [1780775113.580236192] [ur_manipulator_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1780775113.580263513] [ur_manipulator_controller]: Accepted new action goal
+[move_group-3] [INFO] [1780775113.580387975] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: ur_manipulator_controller started execution
+[move_group-3] [INFO] [1780775113.580397802] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1780775114.149632459] [ur_manipulator_controller]: Goal reached, success!
+[move_group-3] [INFO] [1780775114.180718202] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'ur_manipulator_controller' successfully finished
+[move_group-3] [INFO] [1780775114.210512780] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-3] [INFO] [1780775114.210995232] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[pick_place_demo-4] [INFO] [1780775114.211535041] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request success!
+[pick_place_demo-4] [INFO] [1780775114.212091933] [pick_place_demo]: Cartesian trajectory execution completed successfully.
+[pick_place_demo-4] [INFO] [1780775114.212266256] [pick_place_demo]: Step 3: Closing generic gripper (attaching object)...
+[move_group-3] [INFO] [1780775114.213057962] [move_group.moveit.moveit.ros.planning_scene_monitor]: Published update attached
+[pick_place_demo-4] [INFO] [1780775115.212583660] [pick_place_demo]: Step 4: Lifting object (Cartesian retreat)...
+[move_group-3] [INFO] [1780775115.213597942] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Received request to compute Cartesian path
+[move_group-3] [INFO] [1780775115.213744005] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Attempting to follow 1 waypoints for link 'tool0' using a step of 0.010000 m and jump threshold 0.000000 (in global reference frame)
+[move_group-3] [INFO] [1780775115.216921294] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Computed Cartesian path with 15 points (followed 100.000000% of requested trajectory)
+[pick_place_demo-4] [INFO] [1780775115.220815829] [pick_place_demo]: Cartesian path computed (100.00% achieved)
+[pick_place_demo-4] [INFO] [1780775115.221886404] [pick_place_demo]: Executing Cartesian trajectory...
+[move_group-3] [INFO] [1780775115.223068451] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-3] [INFO] [1780775115.223221831] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775115.223263284] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775115.223491854] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[pick_place_demo-4] [INFO] [1780775115.223269591] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-3] [INFO] [1780775115.230811865] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-3] [INFO] [1780775115.230950284] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775115.230973202] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775115.231095390] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to ur_manipulator_controller
+[ros2_control_node-2] [INFO] [1780775115.231391073] [ur_manipulator_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1780775115.231453678] [ur_manipulator_controller]: Accepted new action goal
+[move_group-3] [INFO] [1780775115.231635063] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: ur_manipulator_controller started execution
+[move_group-3] [INFO] [1780775115.231651715] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1780775115.799598224] [ur_manipulator_controller]: Goal reached, success!
+[move_group-3] [INFO] [1780775115.831876109] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'ur_manipulator_controller' successfully finished
+[move_group-3] [INFO] [1780775115.860629539] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-3] [INFO] [1780775115.860766882] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[pick_place_demo-4] [INFO] [1780775115.861045190] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request success!
+[pick_place_demo-4] [INFO] [1780775115.861428757] [pick_place_demo]: Cartesian trajectory execution completed successfully.
+[pick_place_demo-4] [INFO] [1780775115.861477997] [pick_place_demo]: Pick Sequence completed successfully.
+[pick_place_demo-4] [INFO] [1780775115.861488357] [pick_place_demo]: Dynamically injecting obstacle cylinder in the path...
+[pick_place_demo-4] [INFO] [1780775116.861915941] [pick_place_demo]: Starting Place Sequence...
+[pick_place_demo-4] [INFO] [1780775116.861971413] [pick_place_demo]: Step 5: Moving to Pre-Place Pose...
+[pick_place_demo-4] [INFO] [1780775116.862083516] [moveit_4175678625.moveit.ros.move_group_interface]: MoveGroup action client/server ready
+[move_group-3] [INFO] [1780775116.862323855] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-3] [INFO] [1780775116.862506816] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[pick_place_demo-4] [INFO] [1780775116.862540011] [moveit_4175678625.moveit.ros.move_group_interface]: Planning request accepted
+[move_group-3] [INFO] [1780775116.871556847] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-3] [INFO] [1780775116.871776042] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-3] [INFO] [1780775116.871816373] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-3] [WARN] [1780775116.871824243] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-3] [INFO] [1780775116.871841408] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-3] [INFO] [1780775116.871868615] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-3] [INFO] [1780775116.873069384] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'ur_manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-3] [INFO] [1780775116.873318427] [move_group]: Calling Planner 'OMPL'
+[move_group-3] [INFO] [1780775116.901629643] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-3] [WARN] [1780775116.916373408] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-3] [INFO] [1780775116.916638014] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[pick_place_demo-4] [INFO] [1780775116.917282270] [moveit_4175678625.moveit.ros.move_group_interface]: Planning request complete!
+[pick_place_demo-4] [INFO] [1780775116.917860664] [moveit_4175678625.moveit.ros.move_group_interface]: time taken to generate plan: 0.0272755 seconds
+[pick_place_demo-4] [INFO] [1780775116.918137568] [pick_place_demo]: Planning succeeded. Executing trajectory...
+[move_group-3] [INFO] [1780775116.920210983] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-3] [INFO] [1780775116.920438161] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775116.920492016] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[pick_place_demo-4] [INFO] [1780775116.920532811] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-3] [INFO] [1780775116.921131416] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-3] [INFO] [1780775116.929904142] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-3] [INFO] [1780775116.929989076] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775116.930017951] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775116.930109663] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to ur_manipulator_controller
+[ros2_control_node-2] [INFO] [1780775116.930420134] [ur_manipulator_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1780775116.930454554] [ur_manipulator_controller]: Accepted new action goal
+[move_group-3] [INFO] [1780775116.930575265] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: ur_manipulator_controller started execution
+[move_group-3] [INFO] [1780775116.930588626] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1780775128.749593574] [ur_manipulator_controller]: Goal reached, success!
+[move_group-3] [INFO] [1780775128.780823106] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'ur_manipulator_controller' successfully finished
+[move_group-3] [INFO] [1780775128.810770153] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-3] [INFO] [1780775128.811131590] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[pick_place_demo-4] [INFO] [1780775128.811557378] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request success!
+[pick_place_demo-4] [INFO] [1780775128.812422764] [pick_place_demo]: Trajectory execution completed successfully.
+[pick_place_demo-4] [INFO] [1780775128.812585331] [pick_place_demo]: Step 6: Moving to Place Pose (Cartesian approach)...
+[move_group-3] [INFO] [1780775128.812990448] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Received request to compute Cartesian path
+[move_group-3] [INFO] [1780775128.813208955] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Attempting to follow 1 waypoints for link 'tool0' using a step of 0.010000 m and jump threshold 0.000000 (in global reference frame)
+[move_group-3] [INFO] [1780775128.816296724] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Computed Cartesian path with 15 points (followed 100.000000% of requested trajectory)
+[pick_place_demo-4] [INFO] [1780775128.816682455] [pick_place_demo]: Cartesian path computed (100.00% achieved)
+[pick_place_demo-4] [INFO] [1780775128.817171376] [pick_place_demo]: Executing Cartesian trajectory...
+[pick_place_demo-4] [INFO] [1780775128.817459419] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-3] [INFO] [1780775128.817465821] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-3] [INFO] [1780775128.817502052] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775128.817517228] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775128.817553325] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-3] [INFO] [1780775128.820317384] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-3] [INFO] [1780775128.820602208] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775128.820647942] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775128.821246876] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to ur_manipulator_controller
+[ros2_control_node-2] [INFO] [1780775128.822419078] [ur_manipulator_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1780775128.822584996] [ur_manipulator_controller]: Accepted new action goal
+[move_group-3] [INFO] [1780775128.823932959] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: ur_manipulator_controller started execution
+[move_group-3] [INFO] [1780775128.824047663] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1780775129.339841594] [ur_manipulator_controller]: Goal reached, success!
+[move_group-3] [INFO] [1780775129.375025183] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'ur_manipulator_controller' successfully finished
+[move_group-3] [INFO] [1780775129.399835836] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-3] [INFO] [1780775129.399957933] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[pick_place_demo-4] [INFO] [1780775129.400285836] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request success!
+[pick_place_demo-4] [INFO] [1780775129.400536176] [pick_place_demo]: Cartesian trajectory execution completed successfully.
+[pick_place_demo-4] [INFO] [1780775129.400562218] [pick_place_demo]: Step 7: Opening generic gripper (detaching object)...
+[move_group-3] [INFO] [1780775129.400726974] [move_group.moveit.moveit.ros.planning_scene_monitor]: Published update attached
+[pick_place_demo-4] [INFO] [1780775130.400667006] [pick_place_demo]: Step 8: Retreating (Cartesian retreat)...
+[move_group-3] [INFO] [1780775130.400960879] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Received request to compute Cartesian path
+[move_group-3] [INFO] [1780775130.401082988] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Attempting to follow 1 waypoints for link 'tool0' using a step of 0.010000 m and jump threshold 0.000000 (in global reference frame)
+[move_group-3] [INFO] [1780775130.403960825] [move_group.moveit.moveit.ros.move_group.cartesian_path_service_capability]: Computed Cartesian path with 15 points (followed 100.000000% of requested trajectory)
+[pick_place_demo-4] [INFO] [1780775130.407764444] [pick_place_demo]: Cartesian path computed (100.00% achieved)
+[pick_place_demo-4] [INFO] [1780775130.408434280] [pick_place_demo]: Executing Cartesian trajectory...
+[move_group-3] [INFO] [1780775130.409540396] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-3] [INFO] [1780775130.409743350] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775130.409778049] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775130.409957712] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[pick_place_demo-4] [INFO] [1780775130.409757996] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request accepted
+[move_group-3] [INFO] [1780775130.420010357] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-3] [INFO] [1780775130.420124922] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775130.420155780] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775130.420650462] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to ur_manipulator_controller
+[ros2_control_node-2] [INFO] [1780775130.422399622] [ur_manipulator_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1780775130.422551816] [ur_manipulator_controller]: Accepted new action goal
+[move_group-3] [INFO] [1780775130.423191530] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: ur_manipulator_controller started execution
+[move_group-3] [INFO] [1780775130.423248957] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1780775130.939865332] [ur_manipulator_controller]: Goal reached, success!
+[move_group-3] [INFO] [1780775130.974771702] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'ur_manipulator_controller' successfully finished
+[move_group-3] [INFO] [1780775130.999944913] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-3] [INFO] [1780775131.000059514] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED
+[pick_place_demo-4] [INFO] [1780775131.000264889] [moveit_4175678625.moveit.ros.move_group_interface]: Execute request success!
+[pick_place_demo-4] [INFO] [1780775131.000557959] [pick_place_demo]: Cartesian trajectory execution completed successfully.
+[pick_place_demo-4] [INFO] [1780775131.000600978] [pick_place_demo]: Step 9: Returning to Home Pose...
+[move_group-3] [INFO] [1780775131.000864049] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[pick_place_demo-4] [INFO] [1780775131.000968564] [moveit_4175678625.moveit.ros.move_group_interface]: Plan and Execute request accepted
+[move_group-3] [INFO] [1780775131.000980333] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-3] [INFO] [1780775131.010645900] [move_group.moveit.moveit.ros.move_group.move_action]: Combined planning and execution request received for MoveGroup action. Forwarding to planning and execution pipeline.
+[move_group-3] [INFO] [1780775131.011070531] [move_group.moveit.moveit.ros.plan_execution]: Planning attempt 1 of at most 1
+[move_group-3] [INFO] [1780775131.011707336] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-3] [INFO] [1780775131.011777670] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-3] [WARN] [1780775131.011791504] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-3] [INFO] [1780775131.011821945] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-3] [INFO] [1780775131.011847087] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-3] [INFO] [1780775131.012801890] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'ur_manipulator' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-3] [INFO] [1780775131.012996508] [move_group]: Calling Planner 'OMPL'
+[move_group-3] [INFO] [1780775131.041457829] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-3] [WARN] [1780775131.077512893] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-3] [INFO] [1780775131.078547132] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775131.078673250] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775131.078892215] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-3] [INFO] [1780775131.080993837] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-3] [INFO] [1780775131.081215454] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775131.081258133] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 1 controllers in list
+[move_group-3] [INFO] [1780775131.081533248] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to ur_manipulator_controller
+[ros2_control_node-2] [INFO] [1780775131.083038001] [ur_manipulator_controller]: Received new action goal
+[ros2_control_node-2] [INFO] [1780775131.083084409] [ur_manipulator_controller]: Accepted new action goal
+[move_group-3] [INFO] [1780775131.083347684] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: ur_manipulator_controller started execution
+[move_group-3] [INFO] [1780775131.083376948] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[ros2_control_node-2] [INFO] [1780775149.869643853] [ur_manipulator_controller]: Goal reached, success!
+[move_group-3] [INFO] [1780775149.884348886] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'ur_manipulator_controller' successfully finished
+[move_group-3] [INFO] [1780775149.910862395] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-3] [INFO] [1780775149.912259681] [move_group.moveit.moveit.ros.move_group.move_action]: Solution was found and executed.
+[pick_place_demo-4] [INFO] [1780775149.913122910] [moveit_4175678625.moveit.ros.move_group_interface]: Plan and Execute request complete!
+[pick_place_demo-4] [INFO] [1780775149.914223847] [pick_place_demo]: Returned to Home Pose.
+[pick_place_demo-4] [INFO] [1780775149.914402946] [pick_place_demo]: Place Sequence completed successfully.
+[INFO] [pick_place_demo-4]: process has finished cleanly [pid 43526]
