@@ -120,6 +120,10 @@ int main(int argc, char** argv)
   moveit::planning_interface::MoveGroupInterface move_group(node, "ur_manipulator");
   moveit::planning_interface::PlanningSceneInterface planning_scene_interface;
 
+  // Set planning parameters for reliability
+  move_group.setPlanningTime(10.0);
+  move_group.setNumPlanningAttempts(10);
+
   // Wait a short time for planning scene to sync
   std::this_thread::sleep_for(std::chrono::seconds(2));
 
