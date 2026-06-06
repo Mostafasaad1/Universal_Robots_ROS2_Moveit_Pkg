@@ -1,12 +1,144 @@
 import os
+import yaml
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.substitutions import FindPackageShare
+
+def load_file(file_path):
+    try:
+        with open(file_path, "r") as file:
+            return file.read()
+    except EnvironmentError:
+        return None
+
+def load_yaml(file_path):
+    try:
+        with open(file_path, "r") as file:
+            return yaml.safe_load(file)
+    except EnvironmentError:
+        return None
 
 def launch_setup(context, *args, **kwargs):
-    # This will be populated in T009
-    return []
+    ur_type = context.perform_substitution(LaunchConfiguration("ur_type"))
+    
+    pkg_share = FindPackageShare("ur_description").find("ur_description")
+    
+    # Run xacro to get robot_description
+    import subprocess
+    xacro_path = os.path.join(pkg_share, "urdf", "ur_mocked.urdf.xacro")
+    robot_description_content = subprocess.check_output([
+        "xacro", xacro_path, f"ur_type:={ur_type}"
+    ]).decode("utf-8")
+    
+    robot_description = {"robot_description": robot_description_content}
+    
+    # Load SRDF
+    srdf_path = os.path.join(pkg_share, "config", "moveit", "ur5e.srdf")
+    srdf_content = load_file(srdf_path)
+    robot_description_semantic = {"robot_description_semantic": srdf_content}
+    
+    # Load Kinematics
+    kinematics_yaml = load_yaml(os.path.join(pkg_share, "config", "moveit", "kinematics.yaml"))
+    
+    # Load Joint Limits
+    joint_limits_yaml = load_yaml(os.path.join(pkg_share, "config", ur_type, "joint_limits.yaml"))
+    
+    # Load OMPL Planning
+    ompl_yaml = load_yaml(os.path.join(pkg_share, "config", "moveit", "ompl_planning.yaml"))
+    
+    # Load MoveIt Controllers
+    moveit_controllers = load_yaml(os.path.join(pkg_share, "config", "moveit", "moveit_controllers.yaml"))
+    
+    # Load ROS 2 Controllers configuration
+    ros2_controllers_path = os.path.join(pkg_share, "config", "moveit", "ros2_controllers.yaml")
+
+    # Node: robot_state_publisher
+    robot_state_publisher_node = Node(
+        package="robot_state_publisher",
+        executable="robot_state_publisher",
+        output="screen",
+        parameters=[robot_description],
+    )
+    
+    # Node: ros2_control_node
+    ros2_control_node = Node(
+        package="controller_manager",
+        executable="ros2_control_node",
+        parameters=[robot_description, ros2_controllers_path],
+        output="screen",
+    )
+    
+    # Spawners
+    joint_state_broadcaster_spawner = Node(
+        package="controller_manager",
+        executable="spawner",
+        arguments=["joint_state_broadcaster", "--controller-manager", "/controller_manager"],
+    )
+
+    ur_manipulator_controller_spawner = Node(
+        package="controller_manager",
+        executable="spawner",
+        arguments=["ur_manipulator_controller", "--controller-manager", "/controller_manager"],
+    )
+    
+    # Node: move_group
+    move_group_node = Node(
+        package="moveit_ros_move_group",
+        executable="move_group",
+        output="screen",
+        parameters=[
+            robot_description,
+            robot_description_semantic,
+            {"robot_description_kinematics": kinematics_yaml},
+            joint_limits_yaml,
+            ompl_yaml,
+            moveit_controllers,
+            {"publish_planning_scene": True},
+            {"publish_geometry_updates": True},
+            {"publish_state_updates": True},
+            {"publish_transforms_updates": True},
+        ],
+    )
+    
+    # Node: RViz
+    rviz_config_path = os.path.join(pkg_share, "rviz", "view_robot.rviz")
+    rviz_node = Node(
+        package="rviz2",
+        executable="rviz2",
+        name="rviz2",
+        output="screen",
+        arguments=["-d", rviz_config_path],
+        parameters=[
+            robot_description,
+            robot_description_semantic,
+            {"robot_description_kinematics": kinematics_yaml},
+        ],
+    )
+    
+    # Our Demo node (pick_place_demo)
+    pick_place_demo_node = Node(
+        package="ur_description",
+        executable="pick_place_demo",
+        output="screen",
+        parameters=[
+            robot_description,
+            robot_description_semantic,
+            {"robot_description_kinematics": kinematics_yaml},
+            joint_limits_yaml,
+        ],
+    )
+
+    return [
+        robot_state_publisher_node,
+        ros2_control_node,
+        joint_state_broadcaster_spawner,
+        ur_manipulator_controller_spawner,
+        move_group_node,
+        rviz_node,
+        pick_place_demo_node,
+    ]
 
 def generate_launch_description():
     declared_arguments = []
