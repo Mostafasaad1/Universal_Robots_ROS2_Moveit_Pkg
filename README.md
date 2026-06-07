@@ -1,4 +1,4 @@
-# Universal_Robots_ROS2_Description
+# Universal_Robots_ROS2_Moveit_Pkg
 
 This repository contains description files and meshes for *Universal Robots* manipulators.
 
@@ -6,11 +6,7 @@ This repository contains description files and meshes for *Universal Robots* man
 
 ROS2 Distro | Branch | Build status | Released packages
 :---------: | :----: | :----------: | :---------------:
-**Humble** | [`humble`](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/humble) | [![Build Status](https://build.ros2.org/job/Hbin_uJ64__ur_description__ubuntu_jammy_amd64__binary/badge/icon)](https://build.ros2.org/job/Hbin_uJ64__ur_description__ubuntu_jammy_amd64__binary/) | [ur_description](https://index.ros.org/p/ur_description/#humble)
 **Jazzy** | [`jazzy`](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/jazzy) | [![Build Status](https://build.ros2.org/job/Jbin_uN64__ur_description__ubuntu_noble_amd64__binary/badge/icon)](https://build.ros2.org/job/Jbin_uN64__ur_description__ubuntu_noble_amd64__binary/) | [ur_description](https://index.ros.org/p/ur_description/#jazzy)
-**Kilted** | [`rolling`](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/rolling) | [![Build Status](https://build.ros2.org/job/Kbin_uN64__ur_description__ubuntu_noble_amd64__binary/badge/icon)](https://build.ros2.org/job/Kbin_uN64__ur_description__ubuntu_noble_amd64__binary/) | [ur_description](https://index.ros.org/p/ur_description/#kilted)
-**Lyrical** | [`rolling`](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/rolling) | [![Build Status](https://build.ros2.org/job/Lbin_uR64__ur_description__ubuntu_resolute_amd64__binary/badge/icon)](https://build.ros2.org/job/Lbin_uR64__ur_description__ubuntu_resolute_amd64__binary/) | [ur_description](https://index.ros.org/p/ur_description/#lyrical)
-**Rolling** | [`rolling`](https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/tree/rolling) | [![Build Status](https://build.ros2.org/job/Rbin_uR64__ur_description__ubuntu_resolute_amd64__binary/badge/icon)](https://build.ros2.org/job/Rbin_uR64__ur_description__ubuntu_resolute_amd64__binary/) | [ur_description](https://index.ros.org/p/ur_description/#rolling)
 
 A more [detailed build status](ci_status.md) shows the state of all CI workflows inside this repo.
 Please note that the detailed view is intended for developers, while the one here should give end
@@ -34,6 +30,32 @@ ros2 launch ur_description view_ur.launch.xml ur_type:=ur5e
 ```
 
 To test other descriptions change the `ur_type` argument.
+
+## Pick and Place Demos
+
+This repository includes two demonstrations of a complete pick and place sequence (approach, grasp, lift, avoid obstacle, place, retreat).
+
+### 1. Sequential Demo (Non-Interactive)
+This is the standard, hard-coded demonstration that executes the sequence automatically upon launch from start to finish.
+
+```bash
+ros2 launch ur_description pick_place_demo.launch.py ur_type:=ur5e
+```
+
+### 2. Interactive Demo (RViz Panel)
+This version encapsulates the sequence into an asynchronous state machine, allowing you to control the execution flow live from RViz.
+
+To launch the interactive demo and RViz:
+
+```bash
+ros2 launch ur_description pick_place_demo_interactive.launch.py ur_type:=ur5e
+```
+
+**Using the Custom RViz Panel:**
+1. Once RViz opens, you will see a custom `DemoPanel` on the left.
+2. Click **Play** to start the sequence.
+3. Click **Stop** to immediately halt the robot mid-trajectory and pause the sequence.
+4. Click **Play** again to resume, or **Restart** to reset the scene and return the robot to its Ready Pose.
 
 ## Further documentation
 
