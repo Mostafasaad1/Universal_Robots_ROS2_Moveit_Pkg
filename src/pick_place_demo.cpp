@@ -226,9 +226,10 @@ int main(int argc, char** argv)
   std::this_thread::sleep_for(std::chrono::seconds(1));
 
   // --- INITIALIZATION ---
-  RCLCPP_INFO(node->get_logger(), "Step 0: Moving to Home (Up) Pose to ensure a clear starting state...");
-  std::vector<double> home_joints = {0.0, -1.57, 0.0, -1.57, 0.0, 0.0};
-  move_group.setJointValueTarget(home_joints);
+  RCLCPP_INFO(node->get_logger(), "Step 0: Moving to Ready Pose (Elbow Up) to ensure a clear starting state...");
+  // Ready pose: Shoulder Lift -90 (up), Elbow +90 (forward), Wrist1 -90 (down), Wrist2 -90 (orient)
+  std::vector<double> ready_joints = {0.0, -1.57, 1.57, -1.57, -1.57, 0.0};
+  move_group.setJointValueTarget(ready_joints);
   if (move_group.move() == moveit::core::MoveItErrorCode::SUCCESS) {
     RCLCPP_INFO(node->get_logger(), "Reached Home Pose.");
   } else {
@@ -346,14 +347,14 @@ int main(int argc, char** argv)
     return 1;
   }
 
-  // 9. Move back to default Joint Home pose
-  RCLCPP_INFO(node->get_logger(), "Step 9: Returning to Home Pose...");
-  // home_joints is already defined in Step 0
-  move_group.setJointValueTarget(home_joints);
+  // 9. Move back to Ready pose
+  RCLCPP_INFO(node->get_logger(), "Step 9: Returning to Ready Pose...");
+  // ready_joints is already defined in Step 0
+  move_group.setJointValueTarget(ready_joints);
   if (move_group.move() == moveit::core::MoveItErrorCode::SUCCESS) {
-    RCLCPP_INFO(node->get_logger(), "Returned to Home Pose.");
+    RCLCPP_INFO(node->get_logger(), "Returned to Ready Pose.");
   } else {
-    RCLCPP_WARN(node->get_logger(), "Failed to return to Home Pose!");
+    RCLCPP_WARN(node->get_logger(), "Failed to return to Ready Pose!");
   }
 
   RCLCPP_INFO(node->get_logger(), "Place Sequence completed successfully.");
