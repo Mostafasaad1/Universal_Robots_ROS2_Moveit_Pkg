@@ -1,0 +1,9 @@
+<library path="ur_description_gui">
+  <class name="ur_description_gui/DemoPanel"
+         type="ur_description_gui::DemoPanel"
+         base_class_type="rviz_common::Panel">
+    <description>
+      Control panel for Pick and Place demo.
+    </description>
+  </class>
+</library>
