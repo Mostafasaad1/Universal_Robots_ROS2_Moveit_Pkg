@@ -57,6 +57,17 @@ ros2 launch ur_description pick_place_demo_interactive.launch.py ur_type:=ur5e
 3. Click **Stop** to immediately halt the robot mid-trajectory and pause the sequence.
 4. Click **Play** again to resume, or **Restart** to reset the scene and return the robot to its Ready Pose.
 
+**Interactive Demo Video:**
+---
+<video src="https://github.com/user-attachments/assets/9689c8be-a079-407a-a57b-5ea4e48b47f2" controls="controls" style="max-width: 100%;"></video>
+
+---
+
+### 3. Moveit Moveit Interactive Test
+**Demo Video:**
+---
+<video src="https://github.com/user-attachments/assets/fc78b419-8c1a-4f64-a68e-bfd00f1872bd" controls="controls" style="max-width: 100%;"></video>
+
 ## Further documentation
 
 For further documentation about this description, please see [doc/index.rst](doc/index.rst).
